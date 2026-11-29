@@ -1,4 +1,4 @@
-# CrewVital · Asistente Kibo (IA con Gemini)
+# CrewVital · Asistente Kibo (IA con Gemma y Gemini)
 
 Kibo es el marciano en su ovni que aparece abajo a la derecha en el rol de
 tripulante. Conversa con el tripulante y responde dudas de salud usando solo la
@@ -30,6 +30,31 @@ gratuito; en `config.js` solo va la dirección de ese Worker, que no es secreta.
 - **Quién ve el registro.** El tripulante, en la pestaña "Mi registro" del chat; el
   médico, en su pantalla principal, recuadro "Bienestar emocional · registros de
   Kibo". Si la sincronización está activa, se comparte entre dispositivos.
+
+## Modelos de respaldo (Worker versión 5)
+
+En el plan gratuito de Google, Gemini 4 Hydrogen y Gemini 3.8 Flash dan solo 20 peticiones
+al día cada uno. Por eso el Worker prueba una cadena de modelos, en este orden:
+
+1. `gemma-4-31b-it`
+2. `gemma-4-26b-a4b-it`
+3. `gemini-3.1-flash-lite`
+4. `gemini-3.5-flash-lite`
+5. `gemini-4-hydrogen`
+6. `gemini-3.8-flash`
+
+Si un modelo responde que se acabó la cuota (429), que está saturado (503), que tardó
+demasiado o que no existe, el Worker pasa solo al siguiente. Un modelo sin cuota se salta
+durante un minuto para no perder tiempo. Kibo solo dice que "fue a recargar su ovni"
+cuando fallan todos por cuota o saturación; con cualquier otro error muestra el detalle.
+
+- Para cambiar el orden sin tocar el código, agrega en el Worker una variable de tipo
+  **Text** llamada `MODELOS` con los nombres separados por coma.
+- La cuota diaria se reinicia a medianoche, hora del Pacífico (1:00 a. m. en El Salvador).
+- Gemma es más básico que Hydrogen. Responde bien a conversación y rangos de la base,
+  pero puede salirse de las reglas con más facilidad.
+- El plan gratuito sirve para demostraciones. Una aplicación pública en uso real
+  necesitaría activar la facturación.
 
 ## Paso 1 · Clave de Gemini
 
@@ -85,7 +110,7 @@ Los nombres de los botones pueden variar un poco según la versión del panel.
 ```js
 window.CREWVITAL_AI = {
   endpoint: 'https://crewvital-kibo.tu-usuario.workers.dev',
-  model: 'gemini-4-hydrogen'
+  model: 'gemma-4-31b-it'
 };
 ```
 
@@ -93,9 +118,10 @@ window.CREWVITAL_AI = {
    y recarga la app dos veces.
 5. Entra como tripulante, abre a Kibo y pulsa una de las preguntas sugeridas.
 
-`model`: debe ser un modelo vigente. Google retira modelos con el tiempo; la lista
-actual aparece en `modelos_flash` al abrir `<dirección-del-worker>/test`. Para probar
-uno concreto: `<dirección-del-worker>/test?model=gemini-4-hydrogen`.
+`model`: es el primer modelo que se intenta; si falla, el Worker usa los de respaldo.
+La lista de modelos de su clave aparece en `gemma` y `gemini` al abrir
+`<dirección-del-worker>/test`. Para probar uno concreto:
+`<dirección-del-worker>/test?model=gemma-4-31b-it`.
 
 ## Cosas que conviene saber
 
@@ -135,6 +161,6 @@ Kibo muestra el mensaje de error en letra pequeña dentro del chat.
   por uno de la lista de `<dirección-del-worker>/test`.
 - **Kibo se queda cargando o da error 504:** abre `<dirección-del-worker>/test` para
   ver qué responde Google con cada modelo.
-- **"quota" o 429:** se alcanzó el límite gratuito; espera un minuto.
+- **"Kibo fue a recargar su ovni":** todos los modelos de la cadena agotaron su cuota o están saturados. Espera un minuto; si sigue, se acabó la cuota del día.
 - **"Failed to fetch":** la dirección del Worker en `endpoint` está mal escrita o
   no hay conexión.

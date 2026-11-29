@@ -7,17 +7,19 @@
    Instrucciones paso a paso: SINCRONIZACION.md */
 window.CREWVITAL_SYNC = {
   databaseURL: 'https://crewvital-c2bc1-default-rtdb.firebaseio.com',
-  mission: 'mision-1'
+  mission: 'judges-2026'
 };
 
-/* Asistente Kibo (IA con Gemini).
+/* Asistente Kibo (IA con Gemma y Gemini).
    1) endpoint: direccion de tu servidor intermedio en Cloudflare
       (ejemplo: 'https://crewvital-kibo.tu-usuario.workers.dev'). La clave de Gemini
       se guarda alla, no en este archivo. Dejalo vacio ('') para mostrar a Kibo sin conversacion.
-   2) model: modelo de Gemini. Usa un nombre de la lista que muestra <tu-worker>/test (modelos_flash).
+   2) model: primer modelo que se intenta. Si se queda sin cuota, el Worker pasa solo
+      a los de respaldo (gemma-4-26b-a4b-it, gemini-3.1-flash-lite, ...).
+      Los nombres disponibles aparecen en <tu-worker>/test.
    NO pegues aqui la clave de Gemini: este archivo es publico.
    Instrucciones paso a paso: ASISTENTE.md */
 window.CREWVITAL_AI = {
   endpoint: 'https://crewvital-kibo.crewvitalproyectonasa.workers.dev',
-  model: 'gemini-4-hydrogen'
+  model: 'gemma-4-31b-it'
 };
