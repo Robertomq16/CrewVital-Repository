@@ -1,6 +1,6 @@
 /* CrewVital - service worker (CC0). Guarda la app para usarla sin conexion.
    Al publicar cambios, sube el numero de VERSION para renovar la cache. */
-var VERSION = 'crewvital-v6.1';
+var VERSION = 'crewvital-v6.2';
 var FILES = ['./', 'index.html', 'styles.css', 'config.js', 'data.js', 'app.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'nasa-logo.svg'];
 
 self.addEventListener('install', function (ev) {

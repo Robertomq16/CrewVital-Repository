@@ -31,15 +31,15 @@ gratuito; en `config.js` solo va la dirección de ese Worker, que no es secreta.
   médico, en su pantalla principal, recuadro "Bienestar emocional · registros de
   Kibo". Si la sincronización está activa, se comparte entre dispositivos.
 
-## Modelos de respaldo (Worker versión 5)
+## Modelos de respaldo (Worker versión 6)
 
 En el plan gratuito de Google, Gemini 4 Hydrogen y Gemini 3.8 Flash dan solo 20 peticiones
 al día cada uno. Por eso el Worker prueba una cadena de modelos, en este orden:
 
-1. `gemma-4-31b-it`
-2. `gemma-4-26b-a4b-it`
-3. `gemini-3.1-flash-lite`
-4. `gemini-3.5-flash-lite`
+1. `gemma-4-26b-a4b-it`
+2. `gemini-3.1-flash-lite`
+3. `gemini-3.5-flash-lite`
+4. `gemma-4-31b-it` (suele estar saturado)
 5. `gemini-4-hydrogen`
 6. `gemini-3.8-flash`
 
@@ -110,7 +110,7 @@ Los nombres de los botones pueden variar un poco según la versión del panel.
 ```js
 window.CREWVITAL_AI = {
   endpoint: 'https://crewvital-kibo.tu-usuario.workers.dev',
-  model: 'gemma-4-31b-it'
+  model: 'gemma-4-26b-a4b-it'
 };
 ```
 

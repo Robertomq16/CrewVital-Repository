@@ -15,11 +15,11 @@ window.CREWVITAL_SYNC = {
       (ejemplo: 'https://crewvital-kibo.tu-usuario.workers.dev'). La clave de Gemini
       se guarda alla, no en este archivo. Dejalo vacio ('') para mostrar a Kibo sin conversacion.
    2) model: primer modelo que se intenta. Si se queda sin cuota, el Worker pasa solo
-      a los de respaldo (gemma-4-26b-a4b-it, gemini-3.1-flash-lite, ...).
+      a los de respaldo (gemini-3.1-flash-lite, gemini-3.5-flash-lite, ...).
       Los nombres disponibles aparecen en <tu-worker>/test.
    NO pegues aqui la clave de Gemini: este archivo es publico.
    Instrucciones paso a paso: ASISTENTE.md */
 window.CREWVITAL_AI = {
   endpoint: 'https://crewvital-kibo.crewvitalproyectonasa.workers.dev',
-  model: 'gemma-4-31b-it'
+  model: 'gemma-4-26b-a4b-it'
 };
